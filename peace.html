@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Sanctuary — Mind-Clearing Peace Virtual World</title>
+
+  <!-- Tailwind CSS for responsive frosted-glass UI -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Serene Typography: Cormorant Garamond & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #070d16;
+      font-family: var(--font-sans);
+      color: rgba(255, 255, 255, 0.92);
+      user-select: none;
+    }
+
+    .font-serif-serene {
+      font-family: var(--font-serif);
+    }
+
+    /* Full-screen interactive nature canvas */
+    #worldCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Frosted Glassmorphism */
+    .glass-panel {
+      background: rgba(10, 17, 28, 0.48);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.36);
+    }
+
+    .glass-btn {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.28);
+      transform: translateY(-1px);
+    }
+
+    .glass-btn.active {
+      background: rgba(255, 255, 255, 0.22);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.14);
+    }
+
+    /* Minimalist Zen Sliders */
+    input[type="range"].zen-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].zen-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+      transition: transform 0.2s ease;
+    }
+
+    input[type="range"].zen-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.22);
+    }
+
+    input[type="range"].zen-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+    }
+
+    /* Custom subtle scrollbar for drawers */
+    .zen-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .zen-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .zen-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+    }
+
+    /* Smooth UI Transitions */
+    .ui-fade {
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .zen-hidden {
+      opacity: 0 !important;
+      pointer-events: none !important;
+      transform: translateY(12px);
+    }
+
+    /* Drawer entrance animation */
+    .drawer-panel {
+      transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Zen Mode restore button: very faint until hovered */
+    #exitZenBtn {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.45s ease, background 0.3s ease;
+    }
+    #exitZenBtn.zen-active {
+      opacity: 0.22;
+      pointer-events: auto;
+    }
+    #exitZenBtn.zen-active:hover {
+      opacity: 0.95;
+    }
+
+    /* Breathing Lotus/Orb Glow */
+    .breath-ring {
+      box-shadow: 0 0 48px rgba(255, 255, 255, 0.18), inset 0 0 32px rgba(255, 255, 255, 0.14);
+    }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatGentle 6s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Full-Screen Interactive Nature Canvas -->
+  <canvas id="worldCanvas"></canvas>
+
+  <!-- Welcome Overlay (Initializes Web Audio API cleanly on user gesture) -->
+  <div id="welcomeOverlay" class="fixed inset-0 z-50 flex items-center justify-center p-6 bg-slate-950/60 backdrop-blur-md transition-opacity duration-1000">
+    <div class="glass-panel rounded-3xl max-w-md w-full p-8 sm:p-10 text-center animate-float">
+      <div class="mx-auto mb-5 w-14 h-14 rounded-full bg-white/10 border border-white/20 flex items-center justify-center">
+        <svg class="w-7 h-7 text-white/90" fill="none" stroke="currentColor" stroke-width="1.35" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+        </svg>
+      </div>
+      <h1 class="font-serif-serene text-4xl sm:text-5xl font-light tracking-wide text-white mb-3">Sanctuary</h1>
+      <p class="text-sm sm:text-base font-light text-white/75 leading-relaxed mb-7">
+        Step into a living, mind-clearing virtual world. Explore 8 serene nature realms, blend procedural soundscapes, customize visual effects, and breathe.
+      </p>
+      <button id="enterBtn" class="w-full py-3.5 px-6 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-light tracking-widest uppercase text-xs sm:text-sm transition-all duration-300 shadow-lg hover:shadow-white/10">
+        Enter Sanctuary
+      </button>
+      <p class="mt-4 text-[11px] text-white/45 font-light">Headphones recommended &bull; Press Z anytime for Zen Mode</p>
+    </div>
+  </div>
+
+  <!-- Top Minimal Header -->
+  <header id="topBar" class="ui-fade fixed top-0 left-0 right-0 z-20 flex items-center justify-between px-5 sm:px-8 py-5 pointer-events-none">
+    <div class="pointer-events-auto">
+      <h2 id="sceneTitle" class="font-serif-serene text-2xl sm:text-3xl font-light tracking-wide text-white/95 drop-shadow-md">
+        Misty Pine Lake
+      </h2>
+      <p id="sceneSubtitle" class="text-[11px] font-light text-white/65 tracking-wider uppercase mt-0.5">
+        Touch water or sky for ripples &amp; chimes &bull; Press Z for Zen Mode
+      </p>
+    </div>
+  </header>
+
+  <!-- Subtle Exit Zen Mode Button (Faint until hovered) -->
+  <button id="exitZenBtn" class="fixed top-5 right-5 z-40 glass-panel rounded-full px-4 py-2 text-xs font-light tracking-wider text-white flex items-center gap-2">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+    </svg>
+    <span>Restore UI (Z)</span>
+  </button>
+
+  <!-- Center Guided Breathing Pacer Overlay -->
+  <div id="breathingOverlay" class="fixed inset-0 z-10 flex flex-col items-center justify-center pointer-events-none opacity-0 transition-opacity duration-700">
+    <div class="relative flex items-center justify-center w-64 h-64 sm:w-80 sm:h-80">
+      <!-- Outer lotus halo -->
+      <div id="breathHalo" class="absolute rounded-full border border-white/15 bg-white/5 backdrop-blur-xs" style="width: 100%; height: 100%; transform: scale(0.55);"></div>
+      <!-- Rotating subtle petal ring -->
+      <div id="breathPetalRing" class="absolute rounded-full border border-dashed border-white/20" style="width: 88%; height: 88%; transform: scale(0.55);"></div>
+      <!-- Core breathing orb -->
+      <div id="breathRing" class="breath-ring absolute rounded-full border border-white/35 bg-white/10 backdrop-blur-md flex items-center justify-center" style="width: 72%; height: 72%; transform: scale(0.55);">
+        <div class="text-center px-4">
+          <div id="breathLabel" class="font-serif-serene text-2xl sm:text-3xl font-light tracking-wide text-white drop-shadow">Inhale</div>
+          <div id="breathTimer" class="text-xs font-light text-white/80 tracking-widest mt-1">4</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Breathing Rhythm Selector -->
+    <div class="pointer-events-auto mt-6 glass-panel rounded-full px-2.5 py-1.5 flex flex-wrap items-center justify-center gap-1.5">
+      <button data-bmode="relax" class="bmode-btn px-3 py-1 rounded-full text-xs font-light transition-all bg-white/25 text-white">4-7-8 Calm</button>
+      <button data-bmode="box" class="bmode-btn px-3 py-1 rounded-full text-xs font-light transition-all text-white/70 hover:text-white">4-4-4-4 Box</button>
+      <button data-bmode="coherent" class="bmode-btn px-3 py-1 rounded-full text-xs font-light transition-all text-white/70 hover:text-white">5-5 Just Peace</button>
+      <div class="w-px h-4 bg-white/20 mx-0.5"></div>
+      <button id="breathChimeToggle" class="px-2.5 py-1 rounded-full text-xs font-light text-white/90 hover:text-white flex items-center gap-1.5" title="Toggle subtle breath transition tone">
+        <span id="breathChimeDot" class="w-2 h-2 rounded-full bg-emerald-300"></span>
+        <span>Tone</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating Drawers Container (Above Bottom Dock) -->
+  <div id="panelsContainer" class="ui-fade fixed bottom-24 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-lg pointer-events-none">
+
+    <!-- 1. Environments Drawer (8 Switchable Worlds) -->
+    <div id="envPanel" class="drawer-panel hidden pointer-events-auto glass-panel rounded-3xl p-5 max-h-[62vh] overflow-y-auto zen-scroll">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="font-serif-serene text-2xl font-light text-white leading-tight">Environments</h3>
+          <p class="text-[11px] text-white/55 font-light">Choose a living sanctuary</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <label class="flex items-center gap-1.5 text-[11px] text-white/75 cursor-pointer" title="Automatically adjust soundscape when switching worlds">
+            <input type="checkbox" id="autoAmbienceToggle" checked class="accent-white/80 rounded" />
+            <span>Auto Ambience</span>
+          </label>
+          <button class="close-panel-btn text-white/50 hover:text-white p-1" aria-label="Close">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button data-env="pine" class="env-btn glass-btn active rounded-2xl p-3 text-left">
+          <div class="text-sm font-medium text-white">Misty Pine Lake</div>
+          <div class="text-[11px] text-white/60 mt-0.5">Twilight peaks &amp; moonlit mist</div>
+        </button>
+        <button data-env="sakura" class="env-btn glass-btn rounded-2xl p-3 text-left">
+          <div class="text-sm font-medium text-white">Sakura Zen Garden</div>
+          <div class="text-[11px] text-white/60 mt-0.5">Pastel dawn, pagoda &amp; petals</div>
+        </button>
+        <button data-env="aurora" class="env-btn glass-btn rounded-2xl p-3 text-left">
+          <div class="text-sm font-medium text-white">Aurora Alpine Lake</div>
+          <div class="text-[11px] text-white/60 mt-0.5">Arctic stars &amp; northern lights</div>
+        </button>
+        <button data-env="cove" class="env-btn glass-btn rounded-2xl p-3 text-left">
+          <div class="text-sm font-medium text-white">Bioluminescent Cove</div>
+          <div class="text-[11px] text-white/60 mt-0.5">Glowing cyan waves &amp; tide</div>
+        </button>
+        <button data-env="bamboo" class="env-btn glass-btn rounded-2xl p-3 text-left">
+          <div class="text-sm font-medium text-white">Bamboo Rain Sanctuary</div>
+          <div class="text-[11px] text-white/60 mt-0.5">Emerald stalks &amp; soft rain</div>
+        </button>
+        <button data-env="meadow" class="env-btn glass-btn rounded-2xl p-3 text-left">
+          <div class="text-sm font-medium text-white">Golden Sunset Meadow</div>
+          <div class="text-[11px] text-white/60 mt-0.5">Warm sunbeams &amp; golden grass</div>
+        </button>
+        <button data-env="oasis" class="env-btn glass-btn rounded-2xl p-3 text-left">
+          <div class="text-sm font-medium text-white">Starlit Desert Oasis</div>
+          <div class="text-[11px] text-white/60 mt-0.5">Dunes, palms &amp; crescent moon</div>
+        </button>
+        <button data-env="cave" class="env-btn glass-btn rounded-2xl p-3 text-left">
+          <div class="text-sm font-medium text-white">Sacred Cave Pool</div>
+          <div class="text-[11px] text-white/60 mt-0.5">Turquoise skylight &amp; grotto</div>
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. Soundscape Mixer Drawer -->
+    <div id="soundPanel" class="drawer-panel hidden pointer-events-auto glass-panel rounded-3xl p-5 max-h-[66vh] overflow-y-auto zen-scroll">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h3 class="font-serif-serene text-2xl font-light text-white leading-tight">Soundscape Mixer</h3>
+          <p class="text-[11px] text-white/55 font-light">100% procedural Web Audio synthesis</p>
+        </div>
+        <button class="close-panel-btn text-white/50 hover:text-white p-1" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Quick Sound Presets -->
+      <div class="flex flex-wrap gap-1.5 mb-4">
+        <button data-preset="rainySanctuary" class="preset-btn glass-btn rounded-full px-3 py-1 text-[11px] font-light text-white">Rainy Sanctuary</button>
+        <button data-preset="oceanDrift" class="preset-btn glass-btn rounded-full px-3 py-1 text-[11px] font-light text-white">Ocean Drift</button>
+        <button data-preset="muteAll" class="preset-btn glass-btn rounded-full px-3 py-1 text-[11px] font-light text-white/70">Mute All</button>
+      </div>
+
+      <!-- Master Volume, Reverb Space & Interactive Sound -->
+      <div class="grid grid-cols-2 gap-3 mb-4 pb-3.5 border-b border-white/10 text-xs font-light">
+        <div>
+          <div class="flex justify-between text-white/75 mb-1.5">
+            <span>Master Volume</span>
+            <span id="masterVolVal">85%</span>
+          </div>
+          <input type="range" id="masterVolSlider" min="0" max="100" value="85" class="zen-slider" />
+        </div>
+        <div>
+          <div class="flex justify-between text-white/75 mb-1.5">
+            <span>Space / Reverb</span>
+            <span id="reverbVal">55%</span>
+          </div>
+          <input type="range" id="reverbSlider" min="0" max="100" value="55" class="zen-slider" />
+        </div>
+      </div>
+
+      <!-- Nature Layers -->
+      <div class="space-y-2.5 text-xs font-light px-1">
+        <div class="flex items-center gap-3">
+          <span class="w-32 text-white/80">Soft Rain</span>
+          <input type="range" min="0" max="100" value="0" data-layer="rain" class="zen-slider sound-slider flex-1" />
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-32 text-white/80">Ocean Waves</span>
+          <input type="range" min="0" max="100" value="40" data-layer="ocean" class="zen-slider sound-slider flex-1" />
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-32 text-white/80">Forest Wind</span>
+          <input type="range" min="0" max="100" value="35" data-layer="wind" class="zen-slider sound-slider flex-1" />
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-32 text-white/80">Singing Bowls</span>
+          <input type="range" min="0" max="100" value="25" data-layer="bowls" class="zen-slider sound-slider flex-1" />
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-32 text-white/80">Warm Hearth</span>
+          <input type="range" min="0" max="100" value="0" data-layer="hearth" class="zen-slider sound-slider flex-1" />
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="w-32 text-white/80">Night Crickets</span>
+          <input type="range" min="0" max="100" value="20" data-layer="crickets" class="zen-slider sound-slider flex-1" />
+        </div>
+      </div>
+
+      <!-- Interactive Canvas Sound Toggle -->
+      <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-light">
+        <span class="text-white/75">Interactive Touch Chimes &amp; Drops</span>
+        <button id="interactiveSoundBtn" class="px-3 py-1 rounded-full bg-white/20 border border-white/30 text-white text-[11px]">Enabled</button>
+      </div>
+    </div>
+
+    <!-- 3. Visual FX Studio Drawer -->
+    <div id="fxPanel" class="drawer-panel hidden pointer-events-auto glass-panel rounded-3xl p-5 max-h-[64vh] overflow-y-auto zen-scroll">
+      <div class="flex items-center justify-between mb-3.5">
+        <div>
+          <h3 class="font-serif-serene text-2xl font-light text-white leading-tight">Visual FX Studio</h3>
+          <p class="text-[11px] text-white/55 font-light">Mix atmospheric effects over any world</p>
+        </div>
+        <button class="close-panel-btn text-white/50 hover:text-white p-1" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- 8 Toggleable FX Buttons -->
+      <div class="grid grid-cols-2 gap-2 mb-4 text-xs font-light">
+        <button data-fx="fireflies" class="fx-btn glass-btn active rounded-xl px-3 py-2.5 text-left flex items-center justify-between">
+          <span>Fireflies &amp; Orbs</span>
+          <span class="fx-dot w-2 h-2 rounded-full bg-emerald-300"></span>
+        </button>
+        <button data-fx="rain" class="fx-btn glass-btn rounded-xl px-3 py-2.5 text-left flex items-center justify-between">
+          <span>Rain &amp; Ripples</span>
+          <span class="fx-dot w-2 h-2 rounded-full bg-white/25"></span>
+        </button>
+        <button data-fx="petals" class="fx-btn glass-btn rounded-xl px-3 py-2.5 text-left flex items-center justify-between">
+          <span>Petals / Snow</span>
+          <span class="fx-dot w-2 h-2 rounded-full bg-white/25"></span>
+        </button>
+        <button data-fx="rays" class="fx-btn glass-btn active rounded-xl px-3 py-2.5 text-left flex items-center justify-between">
+          <span>Volumetric Rays</span>
+          <span class="fx-dot w-2 h-2 rounded-full bg-emerald-300"></span>
+        </button>
+        <button data-fx="aurora" class="fx-btn glass-btn rounded-xl px-3 py-2.5 text-left flex items-center justify-between">
+          <span>Aurora Veil</span>
+          <span class="fx-dot w-2 h-2 rounded-full bg-white/25"></span>
+        </button>
+        <button data-fx="mist" class="fx-btn glass-btn active rounded-xl px-3 py-2.5 text-left flex items-center justify-between">
+          <span>Drifting Mist</span>
+          <span class="fx-dot w-2 h-2 rounded-full bg-emerald-300"></span>
+        </button>
+        <button data-fx="stars" class="fx-btn glass-btn active rounded-xl px-3 py-2.5 text-left flex items-center justify-between">
+          <span>Shooting Stars</span>
+          <span class="fx-dot w-2 h-2 rounded-full bg-emerald-300"></span>
+        </button>
+        <button data-fx="trails" class="fx-btn glass-btn active rounded-xl px-3 py-2.5 text-left flex items-center justify-between">
+          <span>Pointer Trails</span>
+          <span class="fx-dot w-2 h-2 rounded-full bg-emerald-300"></span>
+        </button>
+      </div>
+
+      <!-- Global FX Sliders -->
+      <div class="space-y-3 pt-3 border-t border-white/10 text-xs font-light">
+        <div>
+          <div class="flex justify-between text-white/75 mb-1.5">
+            <span>Particle Density</span>
+            <span id="densityLabel">Balanced</span>
+          </div>
+          <input type="range" id="densitySlider" min="1" max="3" step="1" value="2" class="zen-slider" />
+        </div>
+        <div>
+          <div class="flex justify-between text-white/75 mb-1.5">
+            <span>Visual Glow / Bloom</span>
+            <span id="glowLabel">65%</span>
+          </div>
+          <input type="range" id="glowSlider" min="0" max="100" value="65" class="zen-slider" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Release a Thought Drawer (Sky Lanterns) -->
+    <div id="thoughtPanel" class="drawer-panel hidden pointer-events-auto glass-panel rounded-3xl p-5">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="font-serif-serene text-2xl font-light text-white">Release a Thought</h3>
+        <button class="close-panel-btn text-white/50 hover:text-white p-1" aria-label="Close">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-xs font-light text-white/65 mb-3.5">
+        Type a worry, stress, or quiet intention. Release it into a glowing paper lantern and watch it drift peacefully into the stars.
+      </p>
+      <textarea id="thoughtInput" rows="2" maxlength="120" placeholder="What would you like to let go of?" class="w-full rounded-2xl bg-white/10 border border-white/15 px-3.5 py-2.5 text-sm font-light text-white placeholder-white/40 focus:outline-none focus:border-white/40 resize-none mb-3"></textarea>
+      <div class="flex justify-end">
+        <button id="releaseThoughtBtn" class="px-5 py-2 rounded-full bg-amber-200/25 hover:bg-amber-200/35 border border-amber-200/40 text-amber-50 text-xs font-light tracking-wider uppercase transition-all">
+          Release Lantern
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Floating Bottom Dock -->
+  <nav id="bottomDock" class="ui-fade fixed bottom-5 left-1/2 -translate-x-1/2 z-30 glass-panel rounded-full px-2 sm:px-3 py-2 flex items-center gap-1 sm:gap-2 max-w-[96vw]">
+    
+    <!-- Environments -->
+    <button id="dockEnvBtn" class="dock-btn glass-btn rounded-full p-2.5 sm:px-3.5 sm:py-2 flex items-center gap-2 text-white/90" title="Environments">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
+      </svg>
+      <span class="hidden md:inline text-xs font-light">Environments</span>
+    </button>
+
+    <!-- Sounds -->
+    <button id="dockSoundBtn" class="dock-btn glass-btn rounded-full p-2.5 sm:px-3.5 sm:py-2 flex items-center gap-2 text-white/90" title="Soundscape Mixer">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+      </svg>
+      <span class="hidden md:inline text-xs font-light">Sounds</span>
+    </button>
+
+    <!-- Visual FX -->
+    <button id="dockFxBtn" class="dock-btn glass-btn rounded-full p-2.5 sm:px-3.5 sm:py-2 flex items-center gap-2 text-white/90" title="Visual FX Studio">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z" />
+      </svg>
+      <span class="hidden md:inline text-xs font-light">Visual FX</span>
+    </button>
+
+    <!-- Breathe -->
+    <button id="dockBreathBtn" class="dock-btn glass-btn rounded-full p-2.5 sm:px-3.5 sm:py-2 flex items-center gap-2 text-white/90" title="Guided Breathing">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      </svg>
+      <span class="hidden md:inline text-xs font-light">Breathe</span>
+    </button>
+
+    <!-- Release Thought -->
+    <button id="dockThoughtBtn" class="dock-btn glass-btn rounded-full p-2.5 sm:px-3.5 sm:py-2 flex items-center gap-2 text-white/90" title="Release a Thought">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+      </svg>
+      <span class="hidden md:inline text-xs font-light">Release</span>
+    </button>
+
+    <div class="w-px h-5 bg-white/15 mx-0.5"></div>
+
+    <!-- Master Mute -->
+    <button id="dockMuteBtn" class="glass-btn rounded-full p-2.5 text-white/90" title="Mute / Unmute">
+      <svg id="iconSoundOn" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+      </svg>
+      <svg id="iconSoundOff" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-white/45" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+      </svg>
+    </button>
+
+    <!-- Zen Mode -->
+    <button id="dockZenBtn" class="glass-btn rounded-full p-2.5 text-white/90" title="Zen Mode (Z)">
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+      </svg>
+    </button>
+
+  </nav>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. SANCTUARY PROCEDURAL WEB AUDIO ENGINE
+     * 6 custom nature layers + stereo feedback space
+     * Smooth linearRampToValueAtTime transitions to prevent clicks
+     * ============================================================================
+     */
+    class SoundEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.reverbSend = null;
+        this.reverbReturn = null;
+        this.isInitialized = false;
+        this.isMuted = false;
+        this.masterVolume = 0.85;
+        this.reverbDepth = 0.55;
+        this.interactiveSoundEnabled = true;
+
+        this.layers = {
+          rain:     { gain: null, vol: 0.00 },
+          ocean:    { gain: null, vol: 0.40 },
+          wind:     { gain: null, vol: 0.35 },
+          bowls:    { gain: null, vol: 0.25 },
+          hearth:   { gain: null, vol: 0.00 },
+          crickets: { gain: null, vol: 0.20 }
+        };
+
+        // 432Hz-referenced peaceful pentatonic frequencies
+        this.pentatonic = [256.87, 288.33, 323.63, 384.87, 432.00, 513.74, 576.65, 647.27, 769.74, 864.00];
+        this.timers = [];
+      }
+
+      init() {
+        if (this.isInitialized) {
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+          return;
+        }
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+
+          // Master bus
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+          this.masterGain.gain.linearRampToValueAtTime(this.masterVolume, this.ctx.currentTime + 1.8);
+          this.masterGain.connect(this.ctx.destination);
+
+          // Lush Stereo Feedback Delay / Space Bus (Ambient Reverb)
+          this._setupSpaceReverb();
+
+          // Initialize all 6 procedural layers
+          this._setupRain();
+          this._setupOcean();
+          this._setupWind();
+          this._setupBowlsLoop();
+          this._setupHearth();
+          this._setupCricketsLoop();
+
+          this.isInitialized = true;
+          // Apply initial volumes cleanly
+          Object.keys(this.layers).forEach(k => this.setLayerVolume(k, this.layers[k].vol));
+        } catch (err) {
+          console.warn('Web Audio initialization error:', err);
+        }
+      }
+
+      _setupSpaceReverb() {
+        this.reverbSend = this.ctx.createGain();
+        this.reverbSend.gain.value = 1.0;
+
+        this.reverbReturn = this.ctx.createGain();
+        this.reverbReturn.gain.value = this.reverbDepth * 0.65;
+        this.reverbReturn.connect(this.masterGain);
+
+        const delayL = this.ctx.createDelay(1.0);
+        const delayR = this.ctx.createDelay(1.0);
+        delayL.delayTime.value = 0.37;
+        delayR.delayTime.value = 0.53;
+
+        const fbL = this.ctx.createGain();
+        const fbR = this.ctx.createGain();
+        fbL.gain.value = 0.48;
+        fbR.gain.value = 0.45;
+
+        const damp = this.ctx.createBiquadFilter();
+        damp.type = 'lowpass';
+        damp.frequency.value = 2200;
+
+        const merger = this.ctx.createChannelMerger(2);
+
+        this.reverbSend.connect(damp);
+        damp.connect(delayL);
+        damp.connect(delayR);
+
+        // Cross-feedback for wide enveloping stereo space
+        delayL.connect(fbL);
+        fbL.connect(delayR);
+        delayR.connect(fbR);
+        fbR.connect(delayL);
+
+        delayL.connect(merger, 0, 0);
+        delayR.connect(merger, 0, 1);
+        merger.connect(this.reverbReturn);
+      }
+
+      _createNoiseBuffer(type = 'pink') {
+        const size = this.ctx.sampleRate * 4;
+        const buffer = this.ctx.createBuffer(1, size, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        if (type === 'brown') {
+          let last = 0;
+          for (let i = 0; i < size; i++) {
+            const w = Math.random() * 2 - 1;
+            data[i] = (last + 0.02 * w) / 1.02;
+            last = data[i];
+            data[i] *= 3.2;
+          }
+        } else {
+          let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (let i = 0; i < size; i++) {
+            const w = Math.random() * 2 - 1;
+            b0 = 0.99886 * b0 + w * 0.0555179;
+            b1 = 0.99332 * b1 + w * 0.0750759;
+            b2 = 0.96900 * b2 + w * 0.1538520;
+            b3 = 0.86650 * b3 + w * 0.3104856;
+            b4 = 0.55000 * b4 + w * 0.5329522;
+            b5 = -0.7616 * b5 - w * 0.0168980;
+            data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.05;
+            b6 = w * 0.115926;
+          }
+        }
+        return buffer;
+      }
+
+      triggerWaterDrop(intensity = 0.5, pan = 0, freqOverride = null) {
+        if (!this.isInitialized || this.isMuted) return;
+        const now = this.ctx.currentTime;
+        const baseFreq = freqOverride || (this.pentatonic[Math.floor(Math.random() * this.pentatonic.length)] * (Math.random() < 0.4 ? 2 : 1.5));
+
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const panner = this.ctx.createStereoPanner ? this.ctx.createStereoPanner() : null;
+
+        osc.type = 'sine';
+        // Authentic acoustic water droplet upward pitch-bend "bloop"
+        osc.frequency.setValueAtTime(baseFreq * 0.52, now);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.42, now + 0.065);
+        osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.15, now + 0.14);
+
+        const peak = 0.085 * intensity;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(peak, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+
+        osc.connect(gain);
+        if (panner) {
+          panner.pan.value = Math.max(-0.85, Math.min(0.85, pan));
+          gain.connect(panner);
+          panner.connect(this.masterGain);
+          panner.connect(this.reverbSend);
+        } else {
+          gain.connect(this.masterGain);
+          gain.connect(this.reverbSend);
+        }
+
+        osc.start(now);
+        osc.stop(now + 0.25);
+      }
+
+      // LAYER 1: SOFT RAIN
+      _setupRain() {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this._createNoiseBuffer('pink');
+        src.loop = true;
+
+        const hp = this.ctx.createBiquadFilter();
+        hp.type = 'highpass';
+        hp.frequency.value = 650;
+        const lp = this.ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 3400;
+
+        const gain = this.ctx.createGain();
+        gain.gain.value = 0;
+
+        src.connect(hp);
+        hp.connect(lp);
+        lp.connect(gain);
+        gain.connect(this.masterGain);
+        src.start();
+        this.layers.rain.gain = gain;
+      }
+
+      // LAYER 2: OCEAN WAVES (Dual LFO-modulated slow-breathing surf)
+      _setupOcean() {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this._createNoiseBuffer('brown');
+        src.loop = true;
+
+        const lp = this.ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 340;
+
+        const swellGain = this.ctx.createGain();
+        swellGain.gain.value = 0.55;
+
+        const lfo1 = this.ctx.createOscillator();
+        lfo1.frequency.value = 0.11; // ~9s wave cycle
+        const lfo1G = this.ctx.createGain();
+        lfo1G.gain.value = 0.28;
+        lfo1.connect(lfo1G);
+        lfo1G.connect(swellGain.gain);
+
+        const lfo2 = this.ctx.createOscillator();
+        lfo2.frequency.value = 0.07;
+        const lfo2G = this.ctx.createGain();
+        lfo2G.gain.value = 140;
+        lfo2.connect(lfo2G);
+        lfo2G.connect(lp.frequency);
+
+        const gain = this.ctx.createGain();
+        gain.gain.value = 0;
+
+        src.connect(lp);
+        lp.connect(swellGain);
+        swellGain.connect(gain);
+        gain.connect(this.masterGain);
+
+        src.start();
+        lfo1.start();
+        lfo2.start();
+        this.layers.ocean.gain = gain;
+      }
+
+      // LAYER 3: FOREST WIND
+      _setupWind() {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this._createNoiseBuffer('pink');
+        src.loop = true;
+
+        const bp = this.ctx.createBiquadFilter();
+        bp.type = 'bandpass';
+        bp.frequency.value = 420;
+        bp.Q.value = 2.0;
+
+        const lfo = this.ctx.createOscillator();
+        lfo.frequency.value = 0.085;
+        const lfoG = this.ctx.createGain();
+        lfoG.gain.value = 190;
+        lfo.connect(lfoG);
+        lfoG.connect(bp.frequency);
+
+        const gain = this.ctx.createGain();
+        gain.gain.value = 0;
+
+        src.connect(bp);
+        bp.connect(gain);
+        gain.connect(this.masterGain);
+
+        src.start();
+        lfo.start();
+        this.layers.wind.gain = gain;
+      }
+
+      // LAYER 4: SINGING BOWLS
+      _setupBowlsLoop() {
+        const timer = setInterval(() => {
+          if (!this.isInitialized || this.isMuted || this.layers.bowls.vol < 0.04) return;
+          if (Math.random() < 0.35) {
+            const f = this.pentatonic[Math.floor(Math.random() * 5)];
+            this.playSingingBowl(f, 0.08 * this.layers.bowls.vol, 6.0);
+          }
+        }, 4200);
+        this.timers.push(timer);
+      }
+
+      playSingingBowl(baseFreq = 216, volume = 0.08, duration = 5.8) {
+        if (!this.isInitialized || this.isMuted) return;
+        const now = this.ctx.currentTime;
+        [1, 2.004, 2.996].forEach((mult, idx) => {
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(baseFreq * mult, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(volume / (idx + 1), now + 0.12);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(g);
+          g.connect(this.masterGain);
+          g.connect(this.reverbSend);
+          osc.start(now);
+          osc.stop(now + duration + 0.1);
+        });
+      }
+
+      // LAYER 5: WARM HEARTH (Low cozy rumble + soft crackling embers)
+      _setupHearth() {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this._createNoiseBuffer('brown');
+        src.loop = true;
+
+        const lp = this.ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.value = 180;
+
+        const gain = this.ctx.createGain();
+        gain.gain.value = 0;
+
+        src.connect(lp);
+        lp.connect(gain);
+        gain.connect(this.masterGain);
+        src.start();
+        this.layers.hearth.gain = gain;
+
+        // Soft ember crackles
+        const crackle = setInterval(() => {
+          if (!this.isInitialized || this.isMuted || this.layers.hearth.vol < 0.04) return;
+          if (Math.random() < 0.45) {
+            const now = this.ctx.currentTime;
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(1400 + Math.random() * 2400, now);
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(0.025 * this.layers.hearth.vol, now + 0.003);
+            g.gain.exponentialRampToValueAtTime(0.0001, now + 0.025);
+            osc.connect(g);
+            g.connect(this.masterGain);
+            osc.start(now);
+            osc.stop(now + 0.03);
+          }
+        }, 220);
+        this.timers.push(crackle);
+      }
+
+      // LAYER 6: NIGHT CRICKETS (Gentle, distant twilight pulse)
+      _setupCricketsLoop() {
+        const timer = setInterval(() => {
+          if (!this.isInitialized || this.isMuted || this.layers.crickets.vol < 0.04) return;
+          if (Math.random() < 0.5) {
+            const now = this.ctx.currentTime;
+            const freq = 3600 + Math.random() * 350;
+            const vol = 0.014 * this.layers.crickets.vol;
+            for (let i = 0; i < 3; i++) {
+              const t = now + i * 0.065;
+              const osc = this.ctx.createOscillator();
+              const g = this.ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.value = freq;
+              g.gain.setValueAtTime(0.0001, t);
+              g.gain.linearRampToValueAtTime(vol, t + 0.012);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
+              osc.connect(g);
+              g.connect(this.masterGain);
+              osc.start(t);
+              osc.stop(t + 0.055);
+            }
+          }
+        }, 2100);
+        this.timers.push(timer);
+      }
+
+      // Interactive Canvas Touch Sound
+      playInteractiveTouch(isWater, xRatio) {
+        if (!this.isInitialized || this.isMuted || !this.interactiveSoundEnabled) return;
+        const pan = (xRatio - 0.5) * 1.4;
+        const idx = Math.min(this.pentatonic.length - 1, Math.floor(xRatio * this.pentatonic.length));
+        if (isWater) {
+          this.triggerWaterDrop(0.75, pan, this.pentatonic[idx] * 1.25);
+        } else {
+          // Delicate sky pentatonic chime
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(this.pentatonic[idx] * 2, now);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.045, now + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 2.2);
+          osc.connect(g);
+          g.connect(this.masterGain);
+          g.connect(this.reverbSend);
+          osc.start(now);
+          osc.stop(now + 2.3);
+        }
+      }
+
+      playBreathTone(phaseKey) {
+        if (!this.isInitialized || this.isMuted) return;
+        const f = phaseKey === 'in' ? 384.87 : (phaseKey === 'hold' ? 432.0 : 323.63);
+        this.playSingingBowl(f, 0.032, 2.2);
+      }
+
+      setLayerVolume(layer, val0to1) {
+        if (!this.layers[layer]) return;
+        this.layers[layer].vol = val0to1;
+        if (this.isInitialized && this.layers[layer].gain) {
+          const scales = { rain: 0.34, ocean: 0.60, wind: 0.50, hearth: 0.65 };
+          const target = val0to1 * (scales[layer] || 0.5);
+          const now = this.ctx.currentTime;
+          this.layers[layer].gain.gain.cancelScheduledValues(now);
+          this.layers[layer].gain.gain.setValueAtTime(this.layers[layer].gain.gain.value, now);
+          this.layers[layer].gain.gain.linearRampToValueAtTime(target, now + 0.35);
+        }
+      }
+
+      setMasterVolume(val0to1) {
+        this.masterVolume = val0to1;
+        if (this.isInitialized && !this.isMuted && this.masterGain) {
+          const now = this.ctx.currentTime;
+          this.masterGain.gain.cancelScheduledValues(now);
+          this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+          this.masterGain.gain.linearRampToValueAtTime(Math.max(0.0001, val0to1), now + 0.2);
+        }
+      }
+
+      setReverbDepth(val0to1) {
+        this.reverbDepth = val0to1;
+        if (this.isInitialized && this.reverbReturn) {
+          const now = this.ctx.currentTime;
+          this.reverbReturn.gain.cancelScheduledValues(now);
+          this.reverbReturn.gain.setValueAtTime(this.reverbReturn.gain.value, now);
+          this.reverbReturn.gain.linearRampToValueAtTime(val0to1 * 0.72, now + 0.25);
+        }
+      }
+
+      setMuted(muted) {
+        this.isMuted = muted;
+        if (this.isInitialized && this.masterGain) {
+          const now = this.ctx.currentTime;
+          this.masterGain.gain.cancelScheduledValues(now);
+          this.masterGain.gain.setValueAtTime(this.masterGain.gain.value, now);
+          this.masterGain.gain.linearRampToValueAtTime(muted ? 0.0001 : Math.max(0.0001, this.masterVolume), now + 0.25);
+        }
+      }
+
+      applySoundMix(mix) {
+        Object.keys(this.layers).forEach(k => {
+          const v = mix[k] !== undefined ? mix[k] : 0;
+          this.setLayerVolume(k, v);
+          const slider = document.querySelector(`.sound-slider[data-layer="${k}"]`);
+          if (slider) slider.value = Math.round(v * 100);
+        });
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 2. SANCTUARY LIVING CANVAS ENGINE
+     * 8 Environments + 8 Toggleable Visual FX + Sky Lanterns + Interactive Ripples
+     * ============================================================================
+     */
+    const canvas = document.getElementById('worldCanvas');
+    const ctx = canvas.getContext('2d');
+    const sound = new SoundEngine();
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    let horizonY = height * 0.64;
+
+    const pointer = { x: -999, y: -999, active: false, lastTouchSound: 0 };
+
+    // 8 Rich Nature Environment Palettes & Default Ambience
+    const ENV_CONFIG = {
+      pine: {
+        title: 'Misty Pine Lake',
+        skyTop: [28, 46, 72], skyMid: [76, 98, 126], skyLow: [188, 166, 164],
+        waterTop: [62, 82, 108], waterBot: [18, 30, 46],
+        mtnFar: [52, 70, 92], mtnNear: [28, 44, 58],
+        celestial: [248, 234, 212], celestialY: 0.56,
+        sound: { rain: 0, ocean: 0.35, wind: 0.40, bowls: 0.25, hearth: 0, crickets: 0.15 },
+        fx: { fireflies: true, rain: false, petals: false, rays: true, aurora: false, mist: true, stars: true, trails: true }
+      },
+      sakura: {
+        title: 'Sakura Zen Garden',
+        skyTop: [74, 52, 92], skyMid: [186, 114, 138], skyLow: [250, 202, 174],
+        waterTop: [148, 96, 122], waterBot: [48, 30, 52],
+        mtnFar: [112, 72, 98], mtnNear: [64, 40, 60],
+        celestial: [255, 224, 192], celestialY: 0.68,
+        sound: { rain: 0, ocean: 0.20, wind: 0.35, bowls: 0.45, hearth: 0, crickets: 0.10 },
+        fx: { fireflies: false, rain: false, petals: true, rays: true, aurora: false, mist: false, stars: false, trails: true }
+      },
+      aurora: {
+        title: 'Aurora Alpine Lake',
+        skyTop: [8, 16, 34], skyMid: [16, 34, 62], skyLow: [28, 62, 82],
+        waterTop: [16, 40, 58], waterBot: [6, 14, 28],
+        mtnFar: [24, 42, 64], mtnNear: [14, 26, 42],
+        celestial: [228, 244, 255], celestialY: 0.32,
+        sound: { rain: 0, ocean: 0.20, wind: 0.45, bowls: 0.35, hearth: 0, crickets: 0 },
+        fx: { fireflies: false, rain: false, petals: true, rays: false, aurora: true, mist: true, stars: true, trails: true }
+      },
+      cove: {
+        title: 'Bioluminescent Cove',
+        skyTop: [7, 14, 30], skyMid: [14, 30, 56], skyLow: [20, 58, 76],
+        waterTop: [14, 64, 82], waterBot: [6, 22, 38],
+        mtnFar: [12, 26, 44], mtnNear: [8, 18, 30],
+        celestial: [210, 245, 255], celestialY: 0.38,
+        sound: { rain: 0, ocean: 0.65, wind: 0.25, bowls: 0.20, hearth: 0, crickets: 0.25 },
+        fx: { fireflies: true, rain: false, petals: false, rays: false, aurora: false, mist: true, stars: true, trails: true }
+      },
+      bamboo: {
+        title: 'Bamboo Rain Sanctuary',
+        skyTop: [20, 44, 42], skyMid: [38, 76, 68], skyLow: [82, 126, 114],
+        waterTop: [32, 66, 60], waterBot: [12, 28, 26],
+        mtnFar: [28, 58, 52], mtnNear: [16, 40, 34],
+        celestial: [190, 232, 216], celestialY: 0.50,
+        sound: { rain: 0.65, ocean: 0, wind: 0.30, bowls: 0.25, hearth: 0, crickets: 0.10 },
+        fx: { fireflies: true, rain: true, petals: false, rays: false, aurora: false, mist: true, stars: false, trails: true }
+      },
+      meadow: {
+        title: 'Golden Sunset Meadow',
+        skyTop: [68, 44, 78], skyMid: [196, 108, 92], skyLow: [252, 198, 128],
+        waterTop: [112, 82, 54], waterBot: [34, 28, 22],
+        mtnFar: [118, 68, 74], mtnNear: [66, 42, 40],
+        celestial: [255, 226, 162], celestialY: 0.84,
+        sound: { rain: 0, ocean: 0, wind: 0.45, bowls: 0.25, hearth: 0.25, crickets: 0.35 },
+        fx: { fireflies: true, rain: false, petals: false, rays: true, aurora: false, mist: false, stars: false, trails: true }
+      },
+      oasis: {
+        title: 'Starlit Desert Oasis',
+        skyTop: [16, 14, 42], skyMid: [44, 34, 82], skyLow: [108, 74, 108],
+        waterTop: [46, 52, 88], waterBot: [18, 18, 38],
+        mtnFar: [64, 46, 68], mtnNear: [42, 30, 44],
+        celestial: [255, 244, 214], celestialY: 0.36,
+        sound: { rain: 0, ocean: 0.15, wind: 0.35, bowls: 0.35, hearth: 0.30, crickets: 0.45 },
+        fx: { fireflies: true, rain: false, petals: false, rays: false, aurora: false, mist: false, stars: true, trails: true }
+      },
+      cave: {
+        title: 'Sacred Cave Pool',
+        skyTop: [8, 20, 28], skyMid: [14, 44, 56], skyLow: [26, 88, 102],
+        waterTop: [22, 106, 118], waterBot: [6, 30, 38],
+        mtnFar: [10, 26, 34], mtnNear: [6, 16, 22],
+        celestial: [152, 245, 250], celestialY: 0.12,
+        sound: { rain: 0, ocean: 0.15, wind: 0.10, bowls: 0.45, hearth: 0, crickets: 0 },
+        fx: { fireflies: true, rain: false, petals: false, rays: true, aurora: false, mist: true, stars: false, trails: true }
+      }
+    };
+
+    let currentEnv = 'pine';
+    const curColors = JSON.parse(JSON.stringify(ENV_CONFIG.pine));
+    let curCelestialY = ENV_CONFIG.pine.celestialY;
+
+    // Visual FX Studio State
+    const fxState = {
+      fireflies: true,
+      rain: false,
+      petals: false,
+      rays: true,
+      aurora: false,
+      mist: true,
+      stars: true,
+      trails: true,
+      density: 2, // 1=Calm, 2=Balanced, 3=Lush
+      glow: 0.65  // 0.0 to 1.0
+    };
+
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const lerpRGB = (c, target, t) => {
+      c[0] = lerp(c[0], target[0], t);
+      c[1] = lerp(c[1], target[1], t);
+      c[2] = lerp(c[2], target[2], t);
+    };
+    const rgb = (c, a = 1) => `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${a})`;
+
+    // Scene Entities
+    let stars = [], shootingStars = [], fireflies = [], rainDrops = [], petals = [], mistBanks = [];
+    let pineTrees = [], bambooStalks = [], grassBlades = [], stalactites = [];
+    let ripples = [], sparkParticles = [], skyLanterns = [];
+
+    function initEntities() {
+      horizonY = height * 0.64;
+
+      stars = Array.from({ length: 140 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * horizonY * 0.94,
+        r: 0.4 + Math.random() * 1.5,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.6 + Math.random() * 1.6
+      }));
+
+      fireflies = Array.from({ length: 75 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height * 0.9,
+        vx: (Math.random() - 0.5) * 22,
+        vy: (Math.random() - 0.5) * 16,
+        r: 1.5 + Math.random() * 2.6,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      rainDrops = Array.from({ length: 150 }, () => ({
+        x: Math.random() * (width + 120),
+        y: Math.random() * height,
+        len: 14 + Math.random() * 18,
+        speed: 480 + Math.random() * 280
+      }));
+
+      petals = Array.from({ length: 75 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: -18 - Math.random() * 32,
+        vy: 24 + Math.random() * 38,
+        size: 3.5 + Math.random() * 4.5,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 2.2
+      }));
+
+      mistBanks = Array.from({ length: 7 }, (_, i) => ({
+        x: (width / 6) * i,
+        y: horizonY - 12 + (Math.random() - 0.5) * 50,
+        w: 260 + Math.random() * 280,
+        h: 40 + Math.random() * 36,
+        speed: 10 + Math.random() * 14
+      }));
+
+      // Pines
+      pineTrees = [];
+      for (let x = -15; x < width + 30; x += 24 + Math.random() * 26) {
+        if (x > width * 0.34 && x < width * 0.66 && Math.random() < 0.72) continue;
+        pineTrees.push({ x, h: 42 + Math.random() * 72, w: 16 + Math.random() * 18, phase: Math.random() * Math.PI * 2 });
+      }
+
+      // Bamboo stalks
+      bambooStalks = [];
+      for (let i = 0; i < 18; i++) {
+        const isLeft = i < 9;
+        const x = isLeft ? Math.random() * (width * 0.26) : width - Math.random() * (width * 0.26);
+        bambooStalks.push({ x, w: 4 + Math.random() * 7, phase: Math.random() * Math.PI * 2, amp: 6 + Math.random() * 10, alpha: 0.25 + Math.random() * 0.45 });
+      }
+
+      // Meadow grass blades
+      grassBlades = Array.from({ length: 90 }, () => ({
+        x: Math.random() * width,
+        h: 35 + Math.random() * 75,
+        phase: Math.random() * Math.PI * 2
+      }));
+
+      // Cave stalactites
+      stalactites = Array.from({ length: 22 }, (_, i) => ({
+        x: (width / 21) * i + (Math.random() - 0.5) * 25,
+        w: 18 + Math.random() * 36,
+        h: (i > 7 && i < 14) ? (18 + Math.random() * 28) : (55 + Math.random() * 105)
+      }));
+    }
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initEntities();
+    }
+
+    function spawnRipple(x, y, maxR = 68, color = '255,255,255') {
+      ripples.push({ x, y, r: 2, maxR, alpha: 0.8, color });
+    }
+
+    function spawnStardust(x, y, count = 10, color = '255,248,225') {
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 18 + Math.random() * 65;
+        sparkParticles.push({
+          x, y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 15,
+          r: 1.2 + Math.random() * 2.4,
+          alpha: 1,
+          color
+        });
+      }
+    }
+
+    function spawnSkyLantern(text) {
+      skyLanterns.push({
+        x: width * (0.34 + Math.random() * 0.32),
+        y: height * 0.78,
+        vx: (Math.random() - 0.5) * 18,
+        vy: -38 - Math.random() * 18,
+        text: text.trim(),
+        alpha: 0,
+        life: 0,
+        phase: Math.random() * Math.PI * 2
+      });
+    }
+
+    // Draw environment-specific silhouettes & scenery
+    function drawEnvironmentScenery(time) {
+      if (currentEnv === 'meadow') {
+        // Rolling golden hills instead of water
+        const hillGrad = ctx.createLinearGradient(0, horizonY, 0, height);
+        hillGrad.addColorStop(0, rgb(curColors.waterTop));
+        hillGrad.addColorStop(1, rgb(curColors.waterBot));
+        ctx.fillStyle = hillGrad;
+        ctx.fillRect(0, horizonY, width, height - horizonY);
+
+        // Swaying golden grass silhouettes in foreground
+        ctx.strokeStyle = 'rgba(42, 28, 18, 0.75)';
+        ctx.lineWidth = 2;
+        grassBlades.forEach(g => {
+          const sway = Math.sin(time * 1.4 + g.phase) * 14;
+          ctx.beginPath();
+          ctx.moveTo(g.x, height);
+          ctx.quadraticCurveTo(g.x + sway * 0.5, height - g.h * 0.55, g.x + sway, height - g.h);
+          ctx.stroke();
+        });
+        return;
+      }
+
+      // Mountains / Dunes / Headlands
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      for (let x = 0; x <= width; x += 24) {
+        let y = horizonY - 48 - Math.sin(x * 0.0045 + 1.2) * 38 - Math.cos(x * 0.011) * 16;
+        if (currentEnv === 'oasis') y = horizonY - 26 - Math.sin(x * 0.003 + 0.8) * 26;
+        if (currentEnv === 'aurora') y = horizonY - 68 - Math.abs(Math.sin(x * 0.006)) * 55;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(width, horizonY);
+      ctx.closePath();
+      ctx.fillStyle = rgb(curColors.mtnFar, 0.86);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(0, horizonY);
+      for (let x = 0; x <= width; x += 24) {
+        let y = horizonY - 20 - Math.sin(x * 0.0065 + 3.4) * 24 - Math.sin(x * 0.014) * 9;
+        if (currentEnv === 'oasis') y = horizonY - 12 - Math.cos(x * 0.0045) * 16;
+        ctx.lineTo(x, y);
+      }
+      ctx.lineTo(width, horizonY);
+      ctx.closePath();
+      ctx.fillStyle = rgb(curColors.mtnNear, 0.92);
+      ctx.fill();
+
+      // Pine silhouettes
+      if (currentEnv === 'pine') {
+        ctx.fillStyle = 'rgba(18, 30, 40, 0.9)';
+        pineTrees.forEach(tr => {
+          const sway = Math.sin(time * 0.9 + tr.phase) * 3;
+          ctx.beginPath();
+          ctx.moveTo(tr.x + sway, horizonY - tr.h);
+          ctx.lineTo(tr.x - tr.w * 0.5, horizonY + 2);
+          ctx.lineTo(tr.x + tr.w * 0.5, horizonY + 2);
+          ctx.closePath();
+          ctx.fill();
+        });
+      }
+
+      // Sakura pagoda silhouette & corner branch
+      if (currentEnv === 'sakura') {
+        const px = width * 0.78, py = horizonY;
+        ctx.fillStyle = 'rgba(54, 28, 48, 0.85)';
+        ctx.fillRect(px - 16, py - 24, 32, 24);
+        ctx.beginPath(); ctx.moveTo(px - 28, py - 22); ctx.lineTo(px, py - 36); ctx.lineTo(px + 28, py - 22); ctx.fill();
+        ctx.fillRect(px - 10, py - 46, 20, 14);
+        ctx.beginPath(); ctx.moveTo(px - 20, py - 44); ctx.lineTo(px, py - 58); ctx.lineTo(px + 20, py - 44); ctx.fill();
+      }
+
+      // Oasis palm silhouettes
+      if (currentEnv === 'oasis') {
+        [width * 0.2, width * 0.82].forEach((px, idx) => {
+          const dir = idx === 0 ? 1 : -1;
+          ctx.strokeStyle = 'rgba(24, 16, 32, 0.92)';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(px, horizonY + 4);
+          ctx.quadraticCurveTo(px + dir * 18, horizonY - 45, px + dir * 28, horizonY - 78);
+          ctx.stroke();
+          // Fronds
+          const tx = px + dir * 28, ty = horizonY - 78;
+          ctx.lineWidth = 2.5;
+          for (let a = -2.4; a <= 0.6; a += 0.6) {
+            ctx.beginPath();
+            ctx.moveTo(tx, ty);
+            ctx.quadraticCurveTo(tx + Math.cos(a) * 22, ty + Math.sin(a) * 14, tx + Math.cos(a) * 38, ty + Math.sin(a) * 28 + 12);
+            ctx.stroke();
+          }
+        });
+      }
+
+      // Reflective Water Plane
+      const waterGrad = ctx.createLinearGradient(0, horizonY, 0, height);
+      waterGrad.addColorStop(0, rgb(curColors.waterTop));
+      waterGrad.addColorStop(1, rgb(curColors.waterBot));
+      ctx.fillStyle = waterGrad;
+      ctx.fillRect(0, horizonY, width, height - horizonY);
+
+      // Celestial / Bioluminescent water shimmer
+      const sunX = width * 0.5;
+      for (let i = 0; i < 16; i++) {
+        const ry = horizonY + 10 + i * ((height - horizonY) / 18);
+        const rw = (36 + i * 7) + Math.sin(time * 1.8 + i) * 15;
+        const rx = sunX + Math.sin(time * 1.1 + i * 0.6) * 10;
+        const shimmerCol = currentEnv === 'cove' ? [72, 245, 240] : curColors.celestial;
+        ctx.fillStyle = rgb(shimmerCol, (0.18 - i * 0.009) * (0.6 + fxState.glow * 0.6));
+        ctx.fillRect(rx - rw * 0.5, ry, rw, 2.2);
+      }
+
+      // Bioluminescent Cove glowing wave crests
+      if (currentEnv === 'cove') {
+        for (let w = 0; w < 3; w++) {
+          const wy = horizonY + 35 + w * ((height - horizonY) * 0.28);
+          ctx.strokeStyle = `rgba(64, 240, 235, ${(0.22 + w * 0.08) * (0.5 + fxState.glow * 0.7)})`;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          for (let x = 0; x <= width; x += 20) {
+            const y = wy + Math.sin(x * 0.012 + time * (1.2 + w * 0.3) + w) * 6;
+            if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+      }
+
+      // Bamboo foreground stalks
+      if (currentEnv === 'bamboo') {
+        bambooStalks.forEach(b => {
+          const sway = Math.sin(time * 0.9 + b.phase) * b.amp;
+          ctx.strokeStyle = `rgba(12, 36, 30, ${b.alpha})`;
+          ctx.lineWidth = b.w;
+          ctx.beginPath();
+          ctx.moveTo(b.x, height);
+          ctx.quadraticCurveTo(b.x + sway * 0.5, height * 0.5, b.x + sway, -20);
+          ctx.stroke();
+        });
+      }
+
+      // Sacred Cave Pool stalactites framing top
+      if (currentEnv === 'cave') {
+        ctx.fillStyle = 'rgba(6, 14, 20, 0.94)';
+        stalactites.forEach(s => {
+          ctx.beginPath();
+          ctx.moveTo(s.x - s.w * 0.5, 0);
+          ctx.lineTo(s.x + s.w * 0.5, 0);
+          ctx.lineTo(s.x, s.h);
+          ctx.closePath();
+          ctx.fill();
+        });
+      }
+    }
+
+    // Main Delta-Time Animation Loop
+    let lastFrameTime = performance.now();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const dt = Math.min((now - lastFrameTime) * 0.001, 0.05);
+      lastFrameTime = now;
+      const time = now * 0.001;
+
+      // 1. Smoothly crossfade environment colors
+      const target = ENV_CONFIG[currentEnv];
+      const lerpAmt = Math.min(1, dt * 2.2);
+      lerpRGB(curColors.skyTop, target.skyTop, lerpAmt);
+      lerpRGB(curColors.skyMid, target.skyMid, lerpAmt);
+      lerpRGB(curColors.skyLow, target.skyLow, lerpAmt);
+      lerpRGB(curColors.waterTop, target.waterTop, lerpAmt);
+      lerpRGB(curColors.waterBot, target.waterBot, lerpAmt);
+      lerpRGB(curColors.mtnFar, target.mtnFar, lerpAmt);
+      lerpRGB(curColors.mtnNear, target.mtnNear, lerpAmt);
+      lerpRGB(curColors.celestial, target.celestial, lerpAmt);
+      curCelestialY = lerp(curCelestialY, target.celestialY, lerpAmt);
+
+      const densityMult = fxState.density === 1 ? 0.45 : (fxState.density === 2 ? 0.78 : 1.0);
+      const glowMult = 0.45 + fxState.glow * 0.9;
+
+      // 2. Sky Gradient
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+      skyGrad.addColorStop(0, rgb(curColors.skyTop));
+      skyGrad.addColorStop(0.55, rgb(curColors.skyMid));
+      skyGrad.addColorStop(1, rgb(curColors.skyLow));
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, width, horizonY + 2);
+
+      // 3. FX: Starfield & Shooting Stars
+      if (fxState.stars || currentEnv === 'aurora' || currentEnv === 'oasis' || currentEnv === 'cove') {
+        const starCount = Math.floor(stars.length * densityMult);
+        for (let i = 0; i < starCount; i++) {
+          const s = stars[i];
+          const a = (0.25 + 0.75 * Math.abs(Math.sin(time * s.speed + s.phase))) * (currentEnv === 'meadow' ? 0.25 : 0.9);
+          ctx.fillStyle = `rgba(255,255,255,${a})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (fxState.stars && Math.random() < 0.005 * densityMult && shootingStars.length < 2) {
+          shootingStars.push({
+            x: width * (0.1 + Math.random() * 0.75),
+            y: horizonY * (0.08 + Math.random() * 0.32),
+            vx: 320 + Math.random() * 200,
+            vy: 120 + Math.random() * 100,
+            alpha: 1
+          });
+        }
+        shootingStars.forEach((ss, idx) => {
+          ss.x += ss.vx * dt;
+          ss.y += ss.vy * dt;
+          ss.alpha -= dt * 1.1;
+          if (ss.alpha <= 0) { shootingStars.splice(idx, 1); return; }
+          const grad = ctx.createLinearGradient(ss.x, ss.y, ss.x - ss.vx * 0.16, ss.y - ss.vy * 0.16);
+          grad.addColorStop(0, `rgba(255,255,255,${ss.alpha})`);
+          grad.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(ss.x, ss.y);
+          ctx.lineTo(ss.x - ss.vx * 0.16, ss.y - ss.vy * 0.16);
+          ctx.stroke();
+        });
+      }
+
+      // 4. FX: Ethereal Aurora Veil
+      if (fxState.aurora) {
+        ctx.save();
+        for (let i = 0; i < 3; i++) {
+          const g = ctx.createLinearGradient(0, height * 0.06, width, height * 0.42);
+          g.addColorStop(0, 'rgba(56, 232, 188, 0)');
+          g.addColorStop(0.35, `rgba(56, 232, 188, ${0.11 * glowMult})`);
+          g.addColorStop(0.65, `rgba(142, 114, 245, ${0.09 * glowMult})`);
+          g.addColorStop(1, 'rgba(56, 232, 188, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.moveTo(0, height * 0.45);
+          for (let x = 0; x <= width; x += 36) {
+            const y = height * (0.14 + i * 0.065) + Math.sin(x * 0.0038 + time * (0.35 + i * 0.1) + i) * 38;
+            ctx.lineTo(x, y);
+          }
+          ctx.lineTo(width, height * 0.48);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 5. Celestial Body (Sun / Moon / Cave Skylight)
+      const cx = width * 0.5;
+      const cy = horizonY * curCelestialY;
+      const cRad = currentEnv === 'meadow' ? 52 : 34;
+      const halo = ctx.createRadialGradient(cx, cy, cRad * 0.2, cx, cy, cRad * 4.8);
+      halo.addColorStop(0, rgb(curColors.celestial, 0.55 * glowMult));
+      halo.addColorStop(0.4, rgb(curColors.celestial, 0.16 * glowMult));
+      halo.addColorStop(1, rgb(curColors.celestial, 0));
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.arc(cx, cy, cRad * 4.8, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = rgb(curColors.celestial, 0.9);
+      ctx.beginPath();
+      ctx.arc(cx, cy, cRad * 0.62, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 6. Environment Scenery & Water
+      drawEnvironmentScenery(time);
+
+      // 7. FX: Volumetric Light Rays / God Rays
+      if (fxState.rays) {
+        ctx.save();
+        for (let i = 0; i < 4; i++) {
+          const pulse = 0.04 + 0.03 * Math.sin(time * 0.45 + i * 1.4);
+          const rx = width * (0.25 + i * 0.17);
+          const grad = ctx.createLinearGradient(rx, 0, rx + 110, height * 0.85);
+          grad.addColorStop(0, rgb(curColors.celestial, pulse * glowMult * 1.6));
+          grad.addColorStop(1, rgb(curColors.celestial, 0));
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(rx - 35, 0);
+          ctx.lineTo(rx + 45, 0);
+          ctx.lineTo(rx + 185, height * 0.92);
+          ctx.lineTo(rx + 35, height * 0.92);
+          ctx.closePath();
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 8. FX: Drifting Mist & Fog
+      if (fxState.mist) {
+        mistBanks.forEach(m => {
+          m.x += m.speed * dt;
+          if (m.x - m.w > width) m.x = -m.w;
+          const g = ctx.createRadialGradient(m.x, m.y, 10, m.x, m.y, m.w * 0.5);
+          g.addColorStop(0, `rgba(255,255,255,${0.12 * glowMult})`);
+          g.addColorStop(1, 'rgba(255,255,255,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.ellipse(m.x, m.y, m.w * 0.5, m.h, 0, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // 9. Concentric Water Ripples
+      ripples.forEach((rp, idx) => {
+        rp.r += 52 * dt;
+        rp.alpha -= 0.48 * dt;
+        if (rp.alpha <= 0 || rp.r > rp.maxR) { ripples.splice(idx, 1); return; }
+        ctx.strokeStyle = `rgba(${rp.color}, ${rp.alpha * 0.7})`;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.ellipse(rp.x, rp.y, rp.r, rp.r * 0.32, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+
+      // 10. FX: Soft Rain & Surface Splashes
+      if (fxState.rain) {
+        const count = Math.floor(rainDrops.length * densityMult);
+        ctx.strokeStyle = 'rgba(210, 238, 242, 0.28)';
+        ctx.lineWidth = 1;
+        for (let i = 0; i < count; i++) {
+          const rd = rainDrops[i];
+          rd.y += rd.speed * dt;
+          rd.x -= rd.speed * 0.14 * dt;
+          if (rd.y > horizonY + Math.random() * (height - horizonY)) {
+            if (currentEnv !== 'meadow' && Math.random() < 0.14) {
+              spawnRipple(rd.x, Math.max(horizonY + 8, rd.y), 24);
+            }
+            rd.y = -20;
+            rd.x = Math.random() * (width + 120);
+          }
+          ctx.beginPath();
+          ctx.moveTo(rd.x, rd.y);
+          ctx.lineTo(rd.x - rd.len * 0.14, rd.y + rd.len);
+          ctx.stroke();
+        }
+      }
+
+      // 11. FX: Falling Petals / Snow
+      if (fxState.petals) {
+        const isSnow = currentEnv === 'aurora' || currentEnv === 'pine';
+        const count = Math.floor(petals.length * densityMult);
+        for (let i = 0; i < count; i++) {
+          const p = petals[i];
+          const dx = p.x - pointer.x, dy = p.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 95 && dist > 1) {
+            p.x += (dx / dist) * 65 * dt;
+            p.y += (dy / dist) * 45 * dt;
+          }
+          p.x += (p.vx + Math.sin(time + p.angle) * 20) * dt;
+          p.y += p.vy * dt;
+          p.angle += p.spin * dt;
+          if (p.y > height + 10) { p.y = -10; p.x = Math.random() * width; }
+          if (p.x < -10) p.x = width + 10;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = isSnow ? 'rgba(235, 248, 255, 0.8)' : 'rgba(255, 210, 224, 0.82)';
+          ctx.beginPath();
+          if (isSnow) ctx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+          else ctx.ellipse(0, 0, p.size, p.size * 0.52, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // 12. FX: Fireflies & Spirit Orbs
+      if (fxState.fireflies) {
+        const count = Math.floor(fireflies.length * densityMult);
+        const isCyan = currentEnv === 'cove' || currentEnv === 'cave' || currentEnv === 'aurora';
+        for (let i = 0; i < count; i++) {
+          const f = fireflies[i];
+          const dx = f.x - pointer.x, dy = f.y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 90 && dist > 1) {
+            f.x += (dx / dist) * 55 * dt;
+            f.y += (dy / dist) * 55 * dt;
+          }
+          f.x += (f.vx + Math.sin(time * 0.8 + f.phase) * 14) * dt;
+          f.y += (f.vy + Math.cos(time * 0.7 + f.phase) * 12) * dt;
+          if (f.x < 0) f.x = width;
+          if (f.x > width) f.x = 0;
+          if (f.y < 0) f.y = height * 0.9;
+          if (f.y > height * 0.92) f.y = 0;
+
+          const pulse = (0.25 + 0.75 * Math.abs(Math.sin(time * 1.5 + f.phase))) * glowMult;
+          ctx.fillStyle = isCyan ? `rgba(110, 250, 245, ${Math.min(1, pulse)})` : `rgba(255, 238, 165, ${Math.min(1, pulse)})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 13. Interactive Stardust & Pointer Trails
+      sparkParticles.forEach((sp, idx) => {
+        sp.x += sp.vx * dt;
+        sp.y += sp.vy * dt;
+        sp.alpha -= 0.95 * dt;
+        if (sp.alpha <= 0) { sparkParticles.splice(idx, 1); return; }
+        ctx.fillStyle = `rgba(${sp.color}, ${sp.alpha})`;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // 14. Floating "Release a Thought" Sky Lanterns
+      skyLanterns.forEach((l, idx) => {
+        l.life += dt;
+        l.x += (l.vx + Math.sin(time * 1.2 + l.phase) * 18) * dt;
+        l.y += l.vy * dt;
+        if (l.life < 1.0) l.alpha = l.life;
+        else if (l.y < height * 0.16) l.alpha -= dt * 0.65;
+
+        // Soft trailing embers
+        if (Math.random() < 0.25) {
+          sparkParticles.push({
+            x: l.x + (Math.random() - 0.5) * 8,
+            y: l.y + 14,
+            vx: (Math.random() - 0.5) * 14,
+            vy: 12 + Math.random() * 18,
+            r: 1.2,
+            alpha: l.alpha * 0.75,
+            color: '255, 200, 120'
+          });
+        }
+
+        if (l.alpha <= 0 && l.life > 1.2) {
+          spawnStardust(l.x, l.y, 20, '255, 232, 175');
+          skyLanterns.splice(idx, 1);
+          return;
+        }
+
+        const flicker = 0.88 + 0.12 * Math.sin(time * 12 + l.phase);
+        const glow = ctx.createRadialGradient(l.x, l.y, 3, l.x, l.y, 48);
+        glow.addColorStop(0, `rgba(255, 220, 145, ${l.alpha * 0.78 * flicker})`);
+        glow.addColorStop(0.5, `rgba(255, 175, 95, ${l.alpha * 0.26 * flicker})`);
+        glow.addColorStop(1, 'rgba(255, 160, 80, 0)');
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(l.x, l.y, 48, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = `rgba(255, 234, 180, ${l.alpha * 0.94})`;
+        ctx.beginPath();
+        ctx.roundRect(l.x - 10, l.y - 14, 20, 26, 6);
+        ctx.fill();
+
+        if (l.text && l.life < 6.0) {
+          const ta = Math.max(0, l.alpha * (1 - l.life / 6.0));
+          ctx.font = '300 14px "Cormorant Garamond", serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = `rgba(255, 246, 225, ${ta})`;
+          ctx.fillText(l.text, l.x, l.y + 30);
+        }
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 3. INTERACTION & UI CONTROLLERS
+     * ============================================================================
+     */
+    function handleCanvasTouch(x, y, isDrag = false) {
+      pointer.x = x;
+      pointer.y = y;
+      const now = performance.now();
+      const canSound = !isDrag || (now - pointer.lastTouchSound > 240);
+      const isWater = y >= horizonY && currentEnv !== 'meadow';
+      const rippleCol = (currentEnv === 'cove' || currentEnv === 'cave') ? '110, 250, 245' : '255, 255, 255';
+
+      if (isWater) {
+        if (!isDrag || Math.random() < 0.28) spawnRipple(x, y, 70, rippleCol);
+        if (canSound) {
+          sound.playInteractiveTouch(true, x / width);
+          pointer.lastTouchSound = now;
+        }
+      } else {
+        if (fxState.trails || !isDrag) spawnStardust(x, y, isDrag ? 2 : 12, rippleCol);
+        if (canSound) {
+          sound.playInteractiveTouch(false, x / width);
+          pointer.lastTouchSound = now;
+        }
+      }
+    }
+
+    canvas.addEventListener('mousedown', e => { pointer.active = true; handleCanvasTouch(e.clientX, e.clientY, false); });
+    canvas.addEventListener('mousemove', e => {
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      if (pointer.active) handleCanvasTouch(e.clientX, e.clientY, true);
+      else if (fxState.trails && Math.random() < 0.22) spawnStardust(e.clientX, e.clientY, 1);
+    });
+    window.addEventListener('mouseup', () => { pointer.active = false; });
+
+    canvas.addEventListener('touchstart', e => {
+      pointer.active = true;
+      handleCanvasTouch(e.touches[0].clientX, e.touches[0].clientY, false);
+    }, { passive: true });
+    canvas.addEventListener('touchmove', e => {
+      handleCanvasTouch(e.touches[0].clientX, e.touches[0].clientY, true);
+    }, { passive: true });
+    window.addEventListener('touchend', () => { pointer.active = false; });
+
+    // Welcome Overlay Entry
+    const welcomeOverlay = document.getElementById('welcomeOverlay');
+    document.getElementById('enterBtn').addEventListener('click', () => {
+      sound.init();
+      welcomeOverlay.style.opacity = '0';
+      setTimeout(() => { welcomeOverlay.style.display = 'none'; }, 1000);
+    });
+
+    // Floating Drawer System
+    const panels = {
+      env: document.getElementById('envPanel'),
+      sound: document.getElementById('soundPanel'),
+      fx: document.getElementById('fxPanel'),
+      thought: document.getElementById('thoughtPanel')
+    };
+    const dockBtns = {
+      env: document.getElementById('dockEnvBtn'),
+      sound: document.getElementById('dockSoundBtn'),
+      fx: document.getElementById('dockFxBtn'),
+      thought: document.getElementById('dockThoughtBtn')
+    };
+    let openPanel = null;
+
+    function togglePanel(key) {
+      if (openPanel === key) {
+        panels[key].classList.add('hidden');
+        dockBtns[key].classList.remove('active');
+        openPanel = null;
+      } else {
+        Object.keys(panels).forEach(k => {
+          panels[k].classList.add('hidden');
+          dockBtns[k].classList.remove('active');
+        });
+        panels[key].classList.remove('hidden');
+        dockBtns[key].classList.add('active');
+        openPanel = key;
+        if (key === 'thought') document.getElementById('thoughtInput').focus();
+      }
+    }
+
+    dockBtns.env.addEventListener('click', () => togglePanel('env'));
+    dockBtns.sound.addEventListener('click', () => togglePanel('sound'));
+    dockBtns.fx.addEventListener('click', () => togglePanel('fx'));
+    dockBtns.thought.addEventListener('click', () => togglePanel('thought'));
+    document.querySelectorAll('.close-panel-btn').forEach(b => b.addEventListener('click', () => { if (openPanel) togglePanel(openPanel); }));
+
+    // Sync FX buttons UI with fxState
+    function syncFxUI() {
+      document.querySelectorAll('.fx-btn').forEach(btn => {
+        const key = btn.dataset.fx;
+        const active = !!fxState[key];
+        btn.classList.toggle('active', active);
+        const dot = btn.querySelector('.fx-dot');
+        if (dot) {
+          dot.classList.toggle('bg-emerald-300', active);
+          dot.classList.toggle('bg-white/25', !active);
+        }
+      });
+    }
+
+    // Environment Switcher
+    const autoAmbienceToggle = document.getElementById('autoAmbienceToggle');
+    document.querySelectorAll('.env-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const env = btn.dataset.env;
+        currentEnv = env;
+        document.getElementById('sceneTitle').textContent = ENV_CONFIG[env].title;
+        document.querySelectorAll('.env-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // Apply matched visual FX defaults
+        Object.assign(fxState, ENV_CONFIG[env].fx);
+        syncFxUI();
+
+        // Apply matched soundscape if Auto Ambience is enabled
+        if (autoAmbienceToggle.checked) {
+          sound.applySoundMix(ENV_CONFIG[env].sound);
+        }
+      });
+    });
+
+    // Soundscape Presets
+    const SOUND_PRESETS = {
+      rainySanctuary: { rain: 0.72, ocean: 0,    wind: 0.30, bowls: 0.20, hearth: 0.25, crickets: 0 },
+      oceanDrift:     { rain: 0,    ocean: 0.75, wind: 0.30, bowls: 0.15, hearth: 0,    crickets: 0.20 },
+      muteAll:        { rain: 0,    ocean: 0,    wind: 0,    bowls: 0,    hearth: 0,    crickets: 0 }
+    };
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sound.init();
+        const mix = SOUND_PRESETS[btn.dataset.preset];
+        if (mix) sound.applySoundMix(mix);
+      });
+    });
+
+    // Individual Sound Sliders
+    document.querySelectorAll('.sound-slider').forEach(slider => {
+      slider.addEventListener('input', e => {
+        sound.init();
+        sound.setLayerVolume(e.target.dataset.layer, Number(e.target.value) / 100);
+      });
+    });
+
+    // Master Volume & Reverb Space
+    document.getElementById('masterVolSlider').addEventListener('input', e => {
+      const v = Number(e.target.value);
+      document.getElementById('masterVolVal').textContent = `${v}%`;
+      sound.setMasterVolume(v / 100);
+    });
+    document.getElementById('reverbSlider').addEventListener('input', e => {
+      const v = Number(e.target.value);
+      document.getElementById('reverbVal').textContent = `${v}%`;
+      sound.setReverbDepth(v / 100);
+    });
+
+    // Interactive Sound Toggle
+    const interactiveSoundBtn = document.getElementById('interactiveSoundBtn');
+    interactiveSoundBtn.addEventListener('click', () => {
+      sound.interactiveSoundEnabled = !sound.interactiveSoundEnabled;
+      interactiveSoundBtn.textContent = sound.interactiveSoundEnabled ? 'Enabled' : 'Muted';
+      interactiveSoundBtn.classList.toggle('bg-white/20', sound.interactiveSoundEnabled);
+      interactiveSoundBtn.classList.toggle('bg-white/5', !sound.interactiveSoundEnabled);
+    });
+
+    // Master Mute Toggle
+    const iconOn = document.getElementById('iconSoundOn');
+    const iconOff = document.getElementById('iconSoundOff');
+    document.getElementById('dockMuteBtn').addEventListener('click', () => {
+      const next = !sound.isMuted;
+      sound.setMuted(next);
+      iconOn.classList.toggle('hidden', next);
+      iconOff.classList.toggle('hidden', !next);
+    });
+
+    // Visual FX Studio Controls
+    document.querySelectorAll('.fx-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.fx;
+        fxState[key] = !fxState[key];
+        syncFxUI();
+      });
+    });
+
+    document.getElementById('densitySlider').addEventListener('input', e => {
+      fxState.density = Number(e.target.value);
+      document.getElementById('densityLabel').textContent = fxState.density === 1 ? 'Calm' : (fxState.density === 2 ? 'Balanced' : 'Lush');
+    });
+
+    document.getElementById('glowSlider').addEventListener('input', e => {
+      const v = Number(e.target.value);
+      fxState.glow = v / 100;
+      document.getElementById('glowLabel').textContent = `${v}%`;
+    });
+
+    // Release a Thought (Sky Lanterns)
+    const thoughtInput = document.getElementById('thoughtInput');
+    function releaseThought() {
+      const text = thoughtInput.value.trim();
+      if (!text) return;
+      sound.init();
+      spawnSkyLantern(text);
+      sound.playSingingBowl(216, 0.09, 5.5);
+      thoughtInput.value = '';
+      togglePanel('thought');
+    }
+    document.getElementById('releaseThoughtBtn').addEventListener('click', releaseThought);
+    thoughtInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); releaseThought(); }
+    });
+
+    // Guided Breathing Pacer (3 Rhythms)
+    const breathingOverlay = document.getElementById('breathingOverlay');
+    const dockBreathBtn = document.getElementById('dockBreathBtn');
+    const breathRing = document.getElementById('breathRing');
+    const breathHalo = document.getElementById('breathHalo');
+    const breathPetalRing = document.getElementById('breathPetalRing');
+    const breathLabel = document.getElementById('breathLabel');
+    const breathTimer = document.getElementById('breathTimer');
+    const breathChimeDot = document.getElementById('breathChimeDot');
+
+    let breathingActive = false;
+    let breathMode = 'relax';
+    let breathChimeEnabled = true;
+    let breathStartTime = 0;
+    let lastBreathPhase = '';
+
+    const BREATH_MODES = {
+      relax: [
+        { name: 'Inhale', key: 'in', dur: 4, from: 0.55, to: 1.0 },
+        { name: 'Hold',   key: 'hold', dur: 7, from: 1.0, to: 1.0 },
+        { name: 'Exhale', key: 'out', dur: 8, from: 1.0, to: 0.55 }
+      ],
+      box: [
+        { name: 'Inhale', key: 'in', dur: 4, from: 0.55, to: 1.0 },
+        { name: 'Hold',   key: 'hold', dur: 4, from: 1.0, to: 1.0 },
+        { name: 'Exhale', key: 'out', dur: 4, from: 1.0, to: 0.55 },
+        { name: 'Hold',   key: 'hold', dur: 4, from: 0.55, to: 0.55 }
+      ],
+      coherent: [
+        { name: 'Inhale', key: 'in', dur: 5, from: 0.55, to: 1.0 },
+        { name: 'Exhale', key: 'out', dur: 5, from: 1.0, to: 0.55 }
+      ]
+    };
+
+    function updateBreathing(now) {
+      if (!breathingActive) return;
+      requestAnimationFrame(updateBreathing);
+
+      const phases = BREATH_MODES[breathMode];
+      const totalDur = phases.reduce((acc, p) => acc + p.dur, 0);
+      const elapsed = ((now - breathStartTime) / 1000) % totalDur;
+      const rot = ((now - breathStartTime) * 0.012) % 360;
+
+      let acc = 0;
+      for (const p of phases) {
+        if (elapsed < acc + p.dur) {
+          const local = elapsed - acc;
+          const progress = local / p.dur;
+          const eased = -(Math.cos(Math.PI * progress) - 1) / 2;
+          const scale = lerp(p.from, p.to, eased);
+
+          breathRing.style.transform = `scale(${scale.toFixed(3)})`;
+          breathHalo.style.transform = `scale(${(scale * 1.1).toFixed(3)})`;
+          breathPetalRing.style.transform = `scale(${(scale * 1.04).toFixed(3)}) rotate(${rot.toFixed(1)}deg)`;
+          breathLabel.textContent = p.name;
+          breathTimer.textContent = Math.ceil(p.dur - local);
+
+          if (lastBreathPhase !== p.name) {
+            lastBreathPhase = p.name;
+            if (breathChimeEnabled) sound.playBreathTone(p.key);
+          }
+          break;
+        }
+        acc += p.dur;
+      }
+    }
+
+    dockBreathBtn.addEventListener('click', () => {
+      breathingActive = !breathingActive;
+      dockBreathBtn.classList.toggle('active', breathingActive);
+      breathingOverlay.style.opacity = breathingActive ? '1' : '0';
+      if (breathingActive) {
+        sound.init();
+        breathStartTime = performance.now();
+        lastBreathPhase = '';
+        requestAnimationFrame(updateBreathing);
+      }
+    });
+
+    document.querySelectorAll('.bmode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        breathMode = btn.dataset.bmode;
+        breathStartTime = performance.now();
+        lastBreathPhase = '';
+        document.querySelectorAll('.bmode-btn').forEach(b => {
+          b.classList.remove('bg-white/25', 'text-white');
+          b.classList.add('text-white/70');
+        });
+        btn.classList.add('bg-white/25', 'text-white');
+        btn.classList.remove('text-white/70');
+      });
+    });
+
+    document.getElementById('breathChimeToggle').addEventListener('click', () => {
+      breathChimeEnabled = !breathChimeEnabled;
+      breathChimeDot.classList.toggle('bg-emerald-300', breathChimeEnabled);
+      breathChimeDot.classList.toggle('bg-white/30', !breathChimeEnabled);
+    });
+
+    // Zen Mode (Button + Keyboard 'Z')
+    let isZenMode = false;
+    const topBar = document.getElementById('topBar');
+    const bottomDock = document.getElementById('bottomDock');
+    const panelsContainer = document.getElementById('panelsContainer');
+    const exitZenBtn = document.getElementById('exitZenBtn');
+
+    function setZenMode(enabled) {
+      isZenMode = enabled;
+      topBar.classList.toggle('zen-hidden', enabled);
+      bottomDock.classList.toggle('zen-hidden', enabled);
+      panelsContainer.classList.toggle('zen-hidden', enabled);
+      exitZenBtn.classList.toggle('zen-active', enabled);
+    }
+
+    document.getElementById('dockZenBtn').addEventListener('click', () => setZenMode(true));
+    exitZenBtn.addEventListener('click', () => setZenMode(false));
+
+    window.addEventListener('keydown', e => {
+      if (document.activeElement && (document.activeElement.tagName === 'TEXTAREA' || document.activeElement.tagName === 'INPUT')) return;
+      if (e.key.toLowerCase() === 'z') setZenMode(!isZenMode);
+    });
+
+    // Boot
+    window.addEventListener('resize', resizeCanvas);
+    window.onload = () => {
+      resizeCanvas();
+      syncFxUI();
+      requestAnimationFrame(animate);
+    };
+  </script>
+</body>
+</html>
